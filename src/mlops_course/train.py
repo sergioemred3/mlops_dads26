@@ -72,7 +72,7 @@ def log_to_mlflow(
     # serialization_format="cloudpickle"). Devolver (versión registrada, run_id).
     raise NotImplementedError("TODO S2: log_to_mlflow")
 
-
+# Generamos los argumentos que recibirá el script.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Entrena el modelo de abandono")
     parser.add_argument("--entorno", default=None, help="dev | preprod (o APP_ENV)")
