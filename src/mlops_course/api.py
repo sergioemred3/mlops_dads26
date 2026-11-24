@@ -16,15 +16,42 @@ from mlops_course.config import load_config
 from mlops_course.predict import load_model, predict_df
 from mlops_course.schemas import Cliente, Prediccion
 
+# Estado compartido por los endpoints y rellenado durante el ciclo de vida
+# de la aplicación (una vez al arrancar, no por cada petición).
 estado: dict = {}
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Carga el modelo UNA vez al arrancar, no en cada petición."""
-    # TODO S3: cargar la configuración y el modelo (load_model) y guardar en
-    # `estado` el modelo, el umbral y la model_version de los metadatos.
+    """Gestiona los recursos compartidos durante la vida de la API.
+
+    Args:
+        app: Aplicación FastAPI que está iniciando o cerrando.
+
+    Yields:
+        None: Cede el control a FastAPI mientras la aplicación está activa.
+    """
+    # El bloque anterior a `yield` se ejecuta al arrancar y el posterior,
+    # al cerrar la aplicación. Así el modelo no se carga en cada petición.
+
+    # Cargamos la configuración y el modelo al arrancar la API
+    cfg = load_config()
+    modelo, metadatos = load_model(cfg)
+
+    # Guardamos el modelo y sus metadatos en el estado compartido
+    estado.update(
+        modelo=modelo,
+        umbral=metadatos["umbral"],
+        model_version=metadatos["model_version"],
+    )
+
+    print(f"Cargado modelo: {estado['model_version']} con umbral {estado['umbral']}")
+
+    # Cede el control a FastAPI mientras la aplicación está activa
+    # El control se cede a FastAPI hasta que la aplicación se cierre
     yield
+
+    # Evita conservar referencias al modelo después de cerrar la API.
     estado.clear()
 
 
@@ -33,7 +60,11 @@ app = FastAPI(title="API de abandono de clientes", version="1.0", lifespan=lifes
 
 @app.get("/health")
 def health() -> dict:
-    """Comprobación de vida: indica si hay modelo cargado y su versión."""
+    """Devuelve el estado de salud y la versión del modelo cargado.
+
+    Returns:
+        dict: Estado de la API y versión del modelo, si se ha cargado.
+    """
     return {"status": "ok", "model_version": estado.get("model_version")}
 
 
@@ -41,10 +72,33 @@ def health() -> dict:
 def predict(cliente: Cliente) -> Prediccion:
     """Predice la probabilidad de abandono de un cliente.
 
-    Si la entrada no cumple el contrato, FastAPI responde 422 automáticamente.
+    Args:
+        cliente: Datos de entrada validados según el esquema Cliente.
+
+    Returns:
+        Prediccion: Clase predicha, probabilidad, umbral y versión del modelo.
+
+    Raises:
+        HTTPException: Si el modelo no está disponible o falla la predicción.
+
+    FastAPI responde con HTTP 422 automáticamente si la entrada no cumple
+    el contrato definido por el esquema Cliente.
     """
-    # TODO S3: devolver 503 si no hay modelo; convertir `cliente` en un DataFrame
-    # de una fila (cliente.model_dump()), usar predict_df con el umbral de
-    # `estado` y devolver un objeto Prediccion con abandona, probabilidad,
-    # umbral y model_version.
-    raise HTTPException(status_code=501, detail="TODO S3: endpoint /predict")
+    # Comprobamos si el modelo está cargado en el estado compartido
+    if "modelo" not in estado:
+        raise HTTPException(status_code=503, detail="Modelo no disponible")
+
+    # Cargamos una fila de cliente en un DataFrame
+    df_cliente = pd.DataFrame([cliente.model_dump()])
+
+    # Obtenemos la predicción
+    df_prediccion = predict_df(estado["modelo"], df_cliente, estado["umbral"])
+
+    # Extraemos los valores de la predicción
+    resultado = Prediccion(
+        abandona=int(df_prediccion["abandona"].iloc[0]),
+        probabilidad=float(df_prediccion["probabilidad"].iloc[0]),
+        umbral=float(estado["umbral"]),
+        model_version=estado["model_version"],
+    )
+    return resultado
