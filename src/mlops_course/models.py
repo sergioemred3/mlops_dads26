@@ -8,13 +8,11 @@ no está soportado. No hace falta una jerarquía de clases para esto.
 from typing import Any
 
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.ensemble import GradientBoostingClassifier
-
 
 from mlops_course.data import CATEGORIAS, CATEGORICAS, NUMERICAS
 

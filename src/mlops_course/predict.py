@@ -17,7 +17,7 @@ import mlflow.sklearn
 import pandas as pd
 
 from mlops_course.config import load_config, resolve_path, tracking_uri
-from mlops_course.data import load_data, FEATURES
+from mlops_course.data import FEATURES, load_data
 
 
 def load_model(cfg: dict) -> tuple[Any, dict]:
@@ -45,7 +45,8 @@ def load_model(cfg: dict) -> tuple[Any, dict]:
 
     if not ruta_metadatos.exists():
         raise FileNotFoundError(
-            f"No existe {ruta_metadatos}. Para ello tienes que entrenar antes un modelo y generar sus metadatos."
+            f"No existe {ruta_metadatos}. Para ello tienes que entrenar antes "
+            "un modelo y generar sus metadatos."
         )
 
     with ruta_metadatos.open("r", encoding="utf-8") as f:
@@ -105,7 +106,8 @@ def batch_predict(cfg: dict, entrada: Path, salida: Path) -> pd.DataFrame:
     df_resultado.to_csv(salida, index=False)
 
     print(
-        f"El resultado de las predicciones son {len(df_resultado)} usuarios con predicción de si abandonan o no"
+        f"El resultado de las predicciones son {len(df_resultado)} usuarios "
+        "con predicción de si abandonan o no"
     )
 
     return df_resultado

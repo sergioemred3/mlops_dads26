@@ -20,13 +20,13 @@ import numpy as np
 import pandas as pd
 from matplotlib.figure import Figure
 from sklearn.metrics import (
+    ConfusionMatrixDisplay,
     accuracy_score,
+    confusion_matrix,
     f1_score,
     precision_score,
     recall_score,
     roc_auc_score,
-    confusion_matrix,
-    ConfusionMatrixDisplay,
 )
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.pipeline import Pipeline
@@ -135,8 +135,8 @@ def log_to_mlflow(
     # Indicamos cuál es la BBDD a utilizar de MLflow
     mlflow.set_tracking_uri(tracking_uri(cfg))
 
-    # Seteamos el experimento (proyecto, caso de uso, etc. Ejemplo: iris, churn, lo que sea)
-    # sobre el que vamos a trabajar
+    # Seteamos el experimento (proyecto, caso de uso, etc. Ejemplo: iris, churn,
+    # lo que sea) sobre el que vamos a trabajar
     mlflow.set_experiment(cfg["mlflow"]["experimento"])
 
     # Hacemos log del modelo que acabamos de entrenar
@@ -194,14 +194,15 @@ def log_to_mlflow(
     return run_id, version
 
 
-def generar_matriz_confusion_png(y_true, y_pred, labels=[0, 1], porcentajes=False):
+def generar_matriz_confusion_png(y_true, y_pred, labels=(0, 1), porcentajes=False):
     """Genera y muestra una matriz de confusión.
 
     Args:
         y_true (_type_): Valores verdaderos.
         y_pred (_type_): Valores predichos.
         labels (list, optional): Etiquetas de las clases. Defaults to [0, 1].
-        porcentajes (bool, optional): Si es True, normaliza la matriz a porcentajes. Defaults to False.
+        porcentajes (bool, optional): Si es True, normaliza la matriz a porcentajes.
+            Defaults to False.
 
     Returns:
         ConfusionMatrixDisplay: Objeto de visualización de la matriz de confusión.
@@ -275,13 +276,15 @@ def main() -> None:
     y_val_pred = (model.predict_proba(X_val)[:, 1] >= umbral).astype(int)
 
     # Generamos la matriz de confusión para la validación
-    # Usamos la función de la matriz de confusión que hemos hecho en clase y genera archivos PNG
+    # Usamos la función de la matriz de confusión que hemos hecho en clase
+    # y genera archivos PNG
     matriz_confusion_png = generar_matriz_confusion_png(y_val, y_val_pred)
     matriz_confusion_porcentajes_png = generar_matriz_confusion_png(
         y_val, y_val_pred, porcentajes=True
     )
 
-    # Usamos la función que está en el módulo visualization.py que genera las matrices con Plotly
+    # Usamos la función del módulo visualization.py que genera las matrices
+    # con Plotly
     # Estas matrices se generan en HTML (son interactivas)
     matriz_confusion_html = plot_confusion_matrix(y_val, y_val_pred)
     matriz_confusion_porcentajes_html = plot_confusion_matrix(
@@ -311,7 +314,8 @@ def main() -> None:
         },
     ]
 
-    # Registramos el modelo y sus métricas en MLflow, obteniendo el run_id y la versión del modelo.
+    # Registramos el modelo y sus métricas en MLflow, obteniendo el run_id
+    # y la versión del modelo.
     run_id, version = log_to_mlflow(
         cfg,
         model,

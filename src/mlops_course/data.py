@@ -21,7 +21,8 @@ def load_data(ruta: str | Path, es_entrenamiento: bool = True) -> pd.DataFrame:
     """Lee el CSV y comprueba que contiene las columnas esperadas.
     Args:
         ruta: Ruta al archivo CSV.
-        es_entrenamiento: Indica si los datos que se cargan son de entrenamiento (contendrán el target). Por defecto es True.
+        es_entrenamiento: Indica si los datos que se cargan son de entrenamiento
+            (contendrán el target). Por defecto es True.
 
     Returns:
         DataFrame con los datos cargados.
