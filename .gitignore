@@ -10,7 +10,6 @@ __pycache__/
 
 # Salidas generadas localmente (se regeneran con los comandos del README)
 artifacts/
-reports/
 mlruns/
 mlartifacts/
 mlflow.db

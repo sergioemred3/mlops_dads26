@@ -40,3 +40,6 @@ monitorizacion:
   referencia: data/churn_referencia.csv
   actual: data/churn_actual.csv
   informe: reports/drift_report.html
+
+inferencia:
+  log: logs/inferencia.jsonl  
