@@ -4,10 +4,11 @@
 entorno: mi_entorno
 semilla: 42
 datos:
-  ruta: data/churn.csv
-  target: abandona
-  test_size: 0.2
-  val_size: 0.2
+  ruta: data/alt/heart_disease.csv
+  metadatos: data/alt/heart_disease.metadata.json
+  target: target
+  test_size: 0.2      # fracción reservada para test final (no se usa para elegir hiperparámetros)
+  val_size: 0.2       # fracción de lo restante para validación
 modelo:
   tipo: regresion_logistica
   parametros: {C: 1.0, max_iter: 1000}
@@ -22,8 +23,8 @@ artefactos:
   metadatos: artifacts/metadata.json
 mlflow:
   tracking_uri: sqlite:///mlflow.db
-  experimento: churn-abandono
-  modelo_registrado: churn-abandono
+  experimento: heart-disease
+  modelo_registrado: heart-disease
 api:
   host: 127.0.0.1
   port: 8000

@@ -1,20 +1,50 @@
-"""Carga, validación y partición de datos del caso de abandono (churn)."""
+"""Carga, validación y partición de datos del caso Heart Disease (Cleveland)."""
 
+import hashlib
+import json
 from pathlib import Path
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-NUMERICAS = ["antiguedad_meses", "cuota_mensual"]
-CATEGORICAS = ["tipo_contrato", "tipo_internet", "metodo_pago"]
+# Tipos según el diccionario de data/alt/README.md: `ca` es discreta (0-3), por
+# eso va con las numéricas; el resto de códigos son categóricos.
+NUMERICAS = ["age", "trestbps", "chol", "thalach", "oldpeak", "ca"]
+CATEGORICAS = ["sex", "cp", "fbs", "restecg", "exang", "slope", "thal"]
 FEATURES = NUMERICAS + CATEGORICAS
-TARGET = "abandona"
+TARGET = "target"
 
 CATEGORIAS = {
-    "tipo_contrato": ["mensual", "anual", "bianual"],
-    "tipo_internet": ["dsl", "fibra", "sin_internet"],
-    "metodo_pago": ["cheque_electronico", "cheque_postal", "transferencia", "tarjeta"],
+    "sex": [0, 1],
+    "cp": [1, 2, 3, 4],
+    "fbs": [0, 1],
+    "restecg": [0, 1, 2],
+    "exang": [0, 1],
+    "slope": [1, 2, 3],
+    "thal": [3, 6, 7],
 }
+
+
+def verificar_hash(ruta_csv: str | Path, ruta_metadatos: str | Path) -> str:
+    """Comprueba que el CSV es el facilitado por el profesor.
+
+    Calcula el SHA-256 del CSV y lo compara con `csv_sha256` del metadata.json.
+
+    Returns:
+        El hash verificado, para guardarlo en los metadatos del modelo.
+
+    Raises:
+        ValueError: Si el hash no coincide (el CSV se ha modificado).
+    """
+    hash_csv = hashlib.sha256(Path(ruta_csv).read_bytes()).hexdigest()
+    with Path(ruta_metadatos).open("r", encoding="utf-8") as f:
+        hash_esperado = json.load(f)["csv_sha256"]
+    if hash_csv != hash_esperado:
+        raise ValueError(
+            f"El hash de {ruta_csv} ({hash_csv}) no coincide con el de "
+            f"{ruta_metadatos} ({hash_esperado}): el CSV se ha modificado."
+        )
+    return hash_csv
 
 
 def load_data(ruta: str | Path, es_entrenamiento: bool = True) -> pd.DataFrame:

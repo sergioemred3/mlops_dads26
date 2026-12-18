@@ -27,19 +27,25 @@ def pendiente(funcion, *args):
 
 @pytest.fixture
 def datos_pequenos() -> pd.DataFrame:
+    """40 pacientes sintéticos con todos los códigos válidos y algún ausente."""
     filas = []
     for i in range(40):
-        filas.append(
-            {
-                "antiguedad_meses": i,
-                "cuota_mensual": 20.0 + i,
-                "tipo_contrato": CATEGORIAS["tipo_contrato"][i % 3],
-                "tipo_internet": CATEGORIAS["tipo_internet"][i % 3],
-                "metodo_pago": CATEGORIAS["metodo_pago"][i % 4],
-                "abandona": int(i < 20),
-            }
-        )
-    return pd.DataFrame(filas)
+        fila = {c: CATEGORIAS[c][i % len(CATEGORIAS[c])] for c in CATEGORIAS}
+        fila |= {
+            "age": 40 + i,
+            "trestbps": 120 + i,
+            "chol": 200 + i,
+            "thalach": 150 - i,
+            "oldpeak": i / 10,
+            "ca": i % 4,
+            "target": int(i < 20),
+        }
+        filas.append(fila)
+    df = pd.DataFrame(filas)
+    # Ausentes como en el dataset real: el pipeline debe imputarlos.
+    df.loc[[0, 5], "ca"] = None
+    df.loc[[3], "thal"] = None
+    return df
 
 
 def test_configuracion_dev_sin_rutas_absolutas():
@@ -56,7 +62,7 @@ def test_factory_rechaza_tipos_desconocidos():
 
 def test_pipeline_devuelve_probabilidad_y_clase(datos_pequenos):
     model = pendiente(build_pipeline, "regresion_logistica", {"max_iter": 500})
-    model.fit(datos_pequenos[FEATURES], datos_pequenos["abandona"])
+    model.fit(datos_pequenos[FEATURES], datos_pequenos["target"])
     resultado = pendiente(predict_df, model, datos_pequenos, 0.5)
     assert list(resultado.columns) == ["probabilidad", "enfermedad"]
     assert len(resultado) == len(datos_pequenos)
@@ -66,6 +72,6 @@ def test_pipeline_devuelve_probabilidad_y_clase(datos_pequenos):
 
 def test_pipeline_tolera_categorias_nuevas(datos_pequenos):
     model = pendiente(build_pipeline, "regresion_logistica", {"max_iter": 500})
-    model.fit(datos_pequenos[FEATURES], datos_pequenos["abandona"])
-    nueva = datos_pequenos.head(1).assign(metodo_pago="bizum")
+    model.fit(datos_pequenos[FEATURES], datos_pequenos["target"])
+    nueva = datos_pequenos.head(1).assign(cp=9)
     assert pendiente(predict_df, model, nueva, 0.5).shape == (1, 2)

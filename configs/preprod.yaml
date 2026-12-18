@@ -5,8 +5,9 @@ entorno: preprod
 semilla: 42
 
 datos:
-  ruta: data/churn.csv
-  target: abandona
+  ruta: data/alt/heart_disease.csv
+  metadatos: data/alt/heart_disease.metadata.json
+  target: target
   test_size: 0.2      # fracción reservada para test final (no se usa para elegir hiperparámetros)
   val_size: 0.2       # fracción de lo restante para validación
 
@@ -30,10 +31,9 @@ artefactos:
   metadatos: artifacts/preprod/metadata.json
 
 mlflow:
-  tracking_uri: sqlite:///mlflow.db   # en un entorno real: servidor compartido vía MLFLOW_TRACKING_URI
-  experimento: churn-abandono
-  modelo_registrado: churn-abandono
-
+  tracking_uri: sqlite:///mlflow.db
+  experimento: heart-disease
+  modelo_registrado: heart-disease
 api:
   host: 127.0.0.1
   port: 8000

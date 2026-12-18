@@ -164,14 +164,13 @@ def log_to_mlflow(
         for grafico in lista_graficos:
             # Generamos la ruta completa donde se guardará la imagen del gráfico
             ruta_imagen = resolve_path(f"artifacts/{grafico['nombre']}")
+            ruta_imagen.parent.mkdir(parents=True, exist_ok=True)
 
             # Guardamos la figura en la ruta generada
             if grafico["formato"] == "png":
-                grafico["archivo"].savefig(ruta_imagen)  # Matplotlib
+                grafico["objeto_python"].savefig(ruta_imagen)  # Matplotlib
             elif grafico["formato"] == "html":
-                grafico["objeto_python"].write_html(
-                    ruta_imagen
-                )  # Plotlygrafico["archivo"].savefig(ruta_imagen)
+                grafico["objeto_python"].write_html(ruta_imagen)  # Plotly
 
             mlflow.log_figure(grafico["objeto_python"], f"graficos/{grafico['nombre']}")
 
