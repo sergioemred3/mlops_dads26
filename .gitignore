@@ -15,8 +15,8 @@ mlartifacts/
 mlflow.db
 
 # Datos derivados de la sesión 4 (se regeneran con `monitoring simular`)
-data/churn_referencia.csv
-data/churn_actual.csv
+data/heart_referencia.csv
+data/heart_actual_*.csv
 
 # Secretos y configuración personal: NUNCA al repositorio
 .env

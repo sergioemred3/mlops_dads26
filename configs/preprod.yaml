@@ -42,9 +42,13 @@ api:
   port: 8000
 
 monitorizacion:
-  referencia: data/churn_referencia.csv
-  actual: data/churn_actual.csv
-  informe: reports/preprod/drift_report.html
+  referencia: data/heart_referencia.csv
+  actual: data/heart_actual_{escenario}.csv
+  informe: reports/preprod/drift_report_{escenario}.html
+  resumen: reports/preprod/drift_resumen_{escenario}.json
+  cambio:
+    age: 10
+    thalach: -15
 
 inferencia:
   log: logs/inferencia.jsonl
