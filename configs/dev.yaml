@@ -9,10 +9,12 @@ datos:
   test_size: 0.2      # fracción reservada para test final (no se usa para elegir hiperparámetros)
 
 modelo:
-  tipo: dummy                      # línea base
-  parametros: {}
+  tipo: regresion_logistica        # regresion_logistica | random_forest (ver models.py)
+  parametros:
+    C: 1.0
+    max_iter: 1000
   umbral: 0.5
-
+  
 busqueda:
   param_grid:
     clasificador__C: [0.01, 0.1, 1.0, 10.0]
