@@ -1,0 +1,105 @@
+{
+  "escenario": "covariables",
+  "model_version": 2,
+  "filas_referencia": 242,
+  "filas_actual": 61,
+  "columnas_con_drift": [
+    "age",
+    "chol",
+    "thalach",
+    "ca",
+    "restecg",
+    "thal"
+  ],
+  "proporcion_columnas_con_drift": 0.42857142857142855,
+  "media_probabilidad": {
+    "referencia": 0.47679980116360304,
+    "actual": 0.5500726719390254
+  },
+  "columnas": {
+    "age": {
+      "metodo": "K-S p_value",
+      "valor": 3.964600888015366e-09,
+      "umbral": 0.05,
+      "drift": true
+    },
+    "trestbps": {
+      "metodo": "K-S p_value",
+      "valor": 0.2761914867893869,
+      "umbral": 0.05,
+      "drift": false
+    },
+    "chol": {
+      "metodo": "K-S p_value",
+      "valor": 0.04461728611122153,
+      "umbral": 0.05,
+      "drift": true
+    },
+    "thalach": {
+      "metodo": "K-S p_value",
+      "valor": 0.00012200571296465438,
+      "umbral": 0.05,
+      "drift": true
+    },
+    "oldpeak": {
+      "metodo": "K-S p_value",
+      "valor": 0.22181151348012645,
+      "umbral": 0.05,
+      "drift": false
+    },
+    "ca": {
+      "metodo": "chi-square p_value",
+      "valor": 0.012691027374903298,
+      "umbral": 0.05,
+      "drift": true
+    },
+    "probabilidad": {
+      "metodo": "K-S p_value",
+      "valor": 0.2919122389118974,
+      "umbral": 0.05,
+      "drift": false
+    },
+    "sex": {
+      "metodo": "Z-test p_value",
+      "valor": 0.8847643003476642,
+      "umbral": 0.05,
+      "drift": false
+    },
+    "cp": {
+      "metodo": "chi-square p_value",
+      "valor": 0.37543118232048245,
+      "umbral": 0.05,
+      "drift": false
+    },
+    "fbs": {
+      "metodo": "Z-test p_value",
+      "valor": 0.7047278755075093,
+      "umbral": 0.05,
+      "drift": false
+    },
+    "restecg": {
+      "metodo": "chi-square p_value",
+      "valor": 2.699207294688355e-07,
+      "umbral": 0.05,
+      "drift": true
+    },
+    "exang": {
+      "metodo": "Z-test p_value",
+      "valor": 0.9831094827986742,
+      "umbral": 0.05,
+      "drift": false
+    },
+    "slope": {
+      "metodo": "chi-square p_value",
+      "valor": 0.6780517569282702,
+      "umbral": 0.05,
+      "drift": false
+    },
+    "thal": {
+      "metodo": "chi-square p_value",
+      "valor": 0.03097731952588157,
+      "umbral": 0.05,
+      "drift": true
+    }
+  }
+}
