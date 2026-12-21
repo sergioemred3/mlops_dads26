@@ -8,6 +8,7 @@ no está soportado. No hace falta una jerarquía de clases para esto.
 from typing import Any
 
 from sklearn.compose import ColumnTransformer
+from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
@@ -18,6 +19,7 @@ from sklearn.tree import DecisionTreeClassifier
 from mlops_course.data import CATEGORIAS, CATEGORICAS, NUMERICAS
 
 ESTIMADORES = {
+    "dummy": DummyClassifier,  # línea base: ignora las variables
     "regresion_logistica": LogisticRegression,
     "random_forest": RandomForestClassifier,
     "decision_tree": DecisionTreeClassifier,

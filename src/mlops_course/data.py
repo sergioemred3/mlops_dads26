@@ -76,29 +76,26 @@ def load_data(ruta: str | Path, es_entrenamiento: bool = True) -> pd.DataFrame:
 
 
 def split_data(
-    df: pd.DataFrame, test_size: float, val_size: float, semilla: int
-) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Partición reproducible y estratificada en train / validación / test.
+    df: pd.DataFrame, test_size: float, semilla: int
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Partición reproducible y estratificada en train / test (80/20).
 
-    `val_size` es la fracción de lo que queda tras separar test.
+    No hay conjunto de validación fijo: con 303 filas dejaría unos 49 casos, una
+    estimación muy inestable. La comparación de configuraciones se hace con
+    validación cruzada dentro de train y test se reserva para la evaluación final.
+
     Args:
         df: DataFrame con los datos completos.
         test_size: Fracción de datos a reservar para el conjunto de test.
-        val_size: Fracción de datos a reservar para el conjunto de validación.
         semilla: Semilla para la aleatoriedad.
 
     Returns:
-        Tupla con (train, validación, test) DataFrames.
+        Tupla con (train, test) DataFrames.
     """
-    df_resto, df_test = train_test_split(
+    df_train, df_test = train_test_split(
         df, test_size=test_size, stratify=df[TARGET], random_state=semilla
     )
-
-    df_train, df_val = train_test_split(
-        df_resto, test_size=val_size, stratify=df_resto[TARGET], random_state=semilla
-    )
-
-    return df_train, df_val, df_test
+    return df_train, df_test
 
 
 def x_y(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:

@@ -8,7 +8,6 @@ datos:
   metadatos: data/alt/heart_disease.metadata.json
   target: target
   test_size: 0.2      # fracción reservada para test final (no se usa para elegir hiperparámetros)
-  val_size: 0.2       # fracción de lo restante para validación
 modelo:
   tipo: regresion_logistica
   parametros: {C: 1.0, max_iter: 1000}
@@ -16,7 +15,7 @@ modelo:
 busqueda:
   param_grid: {clasificador__C: [0.1, 1.0]}
   cv: 5
-  scoring: roc_auc
+  scoring: recall
 artefactos:
   dir: artifacts
   modelo: artifacts/model.joblib

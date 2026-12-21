@@ -9,21 +9,20 @@ datos:
   metadatos: data/alt/heart_disease.metadata.json
   target: target
   test_size: 0.2      # fracción reservada para test final (no se usa para elegir hiperparámetros)
-  val_size: 0.2       # fracción de lo restante para validación
 
 modelo:
-  tipo: regresion_logistica        # regresion_logistica | random_forest (ver models.py)
+  tipo: regresion_logistica        # regresion_logistica | random_forest
   parametros:
     C: 1.0
     max_iter: 1000
   umbral: 0.5
 
-busqueda:                           # sesión 2: espacio pequeño y acotado
+busqueda:
   param_grid:
     clasificador__C: [0.01, 0.1, 1.0, 10.0]
     clasificador__class_weight: [null, balanced]
   cv: 5
-  scoring: roc_auc
+  scoring: recall
 
 artefactos:
   dir: artifacts/preprod
