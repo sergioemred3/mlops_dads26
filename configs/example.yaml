@@ -24,6 +24,10 @@ mlflow:
   tracking_uri: sqlite:///mlflow.db
   experimento: heart-disease
   modelo_registrado: heart-disease
+
+experimentos:                       # registro CSV/JSON exportado desde MLflow
+  csv: reports/experimentos.csv
+  json: reports/experimentos.json
 api:
   host: 127.0.0.1
   port: 8000
