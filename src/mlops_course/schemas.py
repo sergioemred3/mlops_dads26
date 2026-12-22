@@ -1,8 +1,7 @@
 """Contrato de entrada/salida del servicio de predicción.
 
-Lo comparten la API (valida la entrada y la respuesta) y la interfaz Streamlit
-(valida la respuesta recibida). Solo depende de Pydantic: la UI no necesita
-importar scikit-learn ni cargar el modelo.
+Lo comparten la API (valida la entrada y la respuesta) y el batch (valida
+cada fila del CSV). Solo depende de Pydantic.
 """
 
 from typing import Literal
