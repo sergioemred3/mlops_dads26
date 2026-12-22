@@ -74,13 +74,6 @@ en train**; test se registra en cada run, como en clase, pero **no se usa para e
 Requisitos: uv y Git. uv descarga Python 3.12 (fijado en
 `.python-version`) e instala las versiones exactas de `uv.lock`.
 
-```bash
-git clone https://github.com/sergioemred3/mlops_dads26.git
-cd mlops_dads26
-git switch sergio
-uv sync
-```
-
 ## Comandos
 
 A ejecutarse desde la raíz del proyecto y en este orden: el batch, la API, el
@@ -291,8 +284,8 @@ gestión de artefactos y metadatos; y, de forma compartida, el repositorio, los 
 integración, la documentación y la demo.
 
 Durante el desarrollo, acordamos que cada integrante desarrollara la solución
-completa en su propia rama para que ambos dominaran todo el flujo.
-Esta rama contiene el desarrollo completo de **Sergio**; el historial de commits refleja la
+completa en su propio repositorio para que ambos dominaran todo el flujo.
+Este repositorio contiene el desarrollo completo de **Sergio**; el historial de commits refleja la
 autoría. En cualquier caso, ambos conocemos el funcionamiento general del proyecto y sus
 principales decisiones técnicas.
 
