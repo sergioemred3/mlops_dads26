@@ -1,6 +1,6 @@
 {
   "escenario": "covariables",
-  "model_version": 2,
+  "model_version": 9,
   "filas_referencia": 242,
   "filas_actual": 61,
   "columnas_con_drift": [
@@ -13,8 +13,8 @@
   ],
   "proporcion_columnas_con_drift": 0.42857142857142855,
   "media_probabilidad": {
-    "referencia": 0.47679980116360304,
-    "actual": 0.5500726719390254
+    "referencia": 0.47679980116360327,
+    "actual": 0.5500726719390256
   },
   "columnas": {
     "age": {

@@ -1,6 +1,6 @@
 {
   "escenario": "estable",
-  "model_version": 2,
+  "model_version": 9,
   "filas_referencia": 242,
   "filas_actual": 61,
   "columnas_con_drift": [
@@ -11,8 +11,8 @@
   ],
   "proporcion_columnas_con_drift": 0.2857142857142857,
   "media_probabilidad": {
-    "referencia": 0.47679980116360304,
-    "actual": 0.5336473069247437
+    "referencia": 0.47679980116360327,
+    "actual": 0.5336473069247439
   },
   "columnas": {
     "age": {

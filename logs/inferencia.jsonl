@@ -1,0 +1,4 @@
+{"fecha": "2026-12-22T17:33:30", "origen": "batch", "model_version": 9, "n_registros": 5, "n_errores": 0}
+{"fecha": "2026-12-22T17:33:40", "origen": "batch", "model_version": 9, "n_registros": 4, "n_errores": 2}
+{"fecha": "2026-12-22T17:36:05", "origen": "api", "model_version": 9, "n_registros": 1, "n_errores": 0}
+{"fecha": "2026-12-22T17:36:19", "origen": "api", "model_version": 9, "n_registros": 1, "n_errores": 1}
