@@ -9,7 +9,7 @@ datos + hash ──▶ train (CV en train) ──▶ artefacto + MLflow ──�
                                                                      └──────▶ drift (Evidently)
 ```
 
-> **Autores:** Sergio del Olmo y Aitor Illán · **Rama:** `sergio` ·
+> **Autores:** Sergio del Olmo · **Rama:** `main` ·
 > **Repositorio:** <https://github.com/sergioemred3/mlops_dads26> ·
 
 ## Datos
