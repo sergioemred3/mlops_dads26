@@ -89,7 +89,7 @@ drift y parte de los tests necesitan el modelo entrenado.
 | Paso | Comando | Resultado |
 |---|---|---|
 | 1. Entrenar | `uv run python -m mlops_course.train --busqueda` | Modelo final en `artifacts/` y run registrado en MLflow |
-| 2. Registro | `uv run python -m mlops_course.experimentos` | `reports/experimentos.csv` y `.json` |
+| 2. Registro | `uv run python -m mlops_course.experimentos` | `reports/experimentos.csv` y `.json`. En una copia recién clonada se regenera con los runs de tu MLflow local; el registro versionado corresponde a los 6 runs originales |
 | 3. Batch | `uv run python -m mlops_course.predict --input ejemplos/pacientes_nuevos.csv` | `reports/predicciones.csv` |
 | 4. API | `uv run uvicorn mlops_course.api:app --host 127.0.0.1 --port 8000` | API en <http://127.0.0.1:8000/docs> |
 | 5. Drift | `uv run python -m mlops_course.monitoring simular --escenario covariables` y después `... informe --escenario covariables` (igual con `estable`) | `reports/drift_report_<escenario>.html` y `drift_resumen_<escenario>.json` |

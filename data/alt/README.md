@@ -1,4 +1,4 @@
-# Heart Disease — datos comunes del proyecto final
+# Heart Disease — datos del proyecto final
 
 `heart_disease.csv` es la copia común **cleveland-binary-v1** para todas las
 parejas. Está incluida en el repositorio: no requiere cuenta, API ni conexión
@@ -26,11 +26,11 @@ Hay **164 casos de clase 0 y 139 de clase 1**. Faltan 4 valores en `ca` y 2 en
 `thal`. Los campos vacíos se leen como `NaN` con pandas; la imputación debe
 aprenderse solo con entrenamiento.
 
-**Atención:** este CSV sustituye una versión anterior del material con códigos
+**Nota:** este CSV sustituye una versión anterior del material con códigos
 diferentes. En esta copia `cp` usa 1–4, `slope` 1–3, `thal` 3/6/7, y la clase
-positiva representa presencia de enfermedad. No mezclar versiones.
+positiva representa presencia de enfermedad. Se comenta de cara al posible mzclado de versiones.
 
-## Diccionario de variables
+## Variables
 
 | Columna | Tipo / códigos | Significado |
 |---|---|---|
@@ -53,7 +53,7 @@ positiva representa presencia de enfermedad. No mezclar versiones.
 inferencia ni en el cuerpo de una petición a la API. No contiene identificadores.
 Las categorías numéricas no deben interpretarse automáticamente como continuas.
 
-## Uso para alumnado y docente
+## Ejecución
 
 Desde la raíz de `alumnos/` o de cualquier `docente/sesion-N/`:
 

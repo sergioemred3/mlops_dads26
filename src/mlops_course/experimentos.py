@@ -61,11 +61,16 @@ def exportar_experimentos(cfg: dict, incluir_sin_commit: bool = False) -> pd.Dat
     )
     # Parámetros y métricas: todas las columnas que MLflow haya registrado
     parametros = runs.filter(like="params.").rename(columns=lambda c: c[7:])
+    parametros = parametros.reindex(sorted(parametros.columns), axis=1)
     metricas = runs.filter(like="metrics.").rename(columns=lambda c: c[8:])
-    registro = pd.concat(
-        [registro, parametros, metricas.reindex(sorted(metricas.columns), axis=1)],
-        axis=1,
-    ).reset_index(drop=True)
+    registro = (
+        pd.concat(
+            [registro, parametros, metricas.reindex(sorted(metricas.columns), axis=1)],
+            axis=1,
+        )
+        .dropna(axis=1, how="all")  # columnas de runs excluidos (p. ej. val_*)
+        .reset_index(drop=True)
+    )
 
     ruta_csv = resolve_path(cfg["experimentos"]["csv"])
     ruta_json = resolve_path(cfg["experimentos"]["json"])
